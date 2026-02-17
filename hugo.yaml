@@ -1,0 +1,43 @@
+baseURL: "https://matthew-bovee.com/"
+languageCode: "en-us"
+title: "Matthew Bovee | Investigative Reporter"
+theme: []
+
+# SEO Configuration
+params:
+  description: "Matthew Bovee is an investigative journalist based in Lincoln, Nebraska. Award-winning reporting on institutional accountability, government transparency, and exposing corruption."
+  author: "Matthew Bovee"
+  keywords: ["Matthew Bovee", "investigative reporter", "journalism", "Lincoln Nebraska", "Nebraska", "Texas Hill Country", "Camp La Junta"]
+  
+  # Open Graph
+  og_image: "/images/matthew-bovee-og.jpg"
+  twitter_card: "summary_large_image"
+  
+  # Analytics (optional)
+  google_analytics: ""
+  
+# Markup
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+# Outputs
+outputs:
+  home:
+    - HTML
+    - RSS
+  page:
+    - HTML
+
+# Permalinks
+permalinks:
+  posts: /blog/:year/:month/:slug/
+
+# Taxonomies
+taxonomies:
+  category: categories
+  tag: tags
+  series: series

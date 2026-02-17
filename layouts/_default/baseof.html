@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  
+  {{- if .Description }}
+  <meta name="description" content="{{ .Description }}">
+  {{- else if .Site.Params.description }}
+  <meta name="description" content="{{ .Site.Params.description }}">
+  {{- end }}
+  
+  <meta name="keywords" content="{{ if .Keywords }}{{ .Keywords | delimit ", " }}{{ else }}{{ range first 5 .Site.Params.keywords }}{{ . }}, {{ end }}{{ end }}">
+  <meta name="author" content="{{ .Site.Params.author }}">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="{{ .Permalink }}">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
+  <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:image" content="{{ .Site.BaseURL }}{{ or .Params.og_image .Site.Params.og_image "images/matthew-bovee-og.jpg" }}">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="{{ .Site.Params.twitter_card }}">
+  <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
+  <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta name="twitter:image" content="{{ .Site.BaseURL }}{{ or .Params.og_image .Site.Params.og_image "images/matthew-bovee-og.jpg" }}">
+  
+  <!-- RSS -->
+  {{- with .OutputFormats.Get "RSS" -}}
+  <link rel="alternate" type="{{ .MediaType }}" title="{{ $.Site.Title }} RSS Feed" href="{{ .Permalink }}">
+{{- end }}
+  
+  <!-- Person Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Matthew Bovee",
+    "url": "https://matthew-bovee.com",
+    "jobTitle": "Investigative Reporter",
+    "worksFor": {
+      "@type": "NewsMediaOrganization",
+      "name": "Freelance"
+    },
+    "homeLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lincoln",
+        "addressRegion": "NE",
+        "addressCountry": "US"
+      }
+    },
+    "sameAs": [
+      "https://twitter.com/matthew_bovee",
+      "https://www.linkedin.com/in/matthew-bovee"
+    ]
+  }
+  </script>
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+    header { border-bottom: 2px solid #1a1a1a; padding-bottom: 20px; margin-bottom: 40px; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { color: #1a1a1a; text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    h1 { font-size: 2.5em; margin-bottom: 10px; color: #1a1a1a; }
+    h2 { font-size: 1.8em; margin: 30px 0 15px; color: #1a1a1a; }
+    h3 { font-size: 1.3em; margin: 20px 0 10px; }
+    p { margin-bottom: 15px; }
+    ul, ol { margin: 15px 0 15px 25px; }
+    li { margin-bottom: 8px; }
+    a { color: #0066cc; }
+    .hero { background: #f8f9fa; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+    .hero h1 { margin-bottom: 10px; }
+    .subtitle { font-size: 1.3em; color: #666; }
+    .content { font-size: 1.05em; }
+    .content p { margin-bottom: 20px; }
+    .award-list { list-style: none; }
+    .award-list li { padding: 15px; background: #f8f9fa; margin-bottom: 10px; border-left: 4px solid #1a1a1a; }
+    .award-year { font-weight: bold; color: #666; }
+    footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center; color: #666; font-size: 0.9em; }
+    .contact-form { background: #f8f9fa; padding: 25px; border-radius: 8px; }
+    .contact-form label { display: block; margin-bottom: 5px; font-weight: 500; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; }
+    .contact-form button { background: #1a1a1a; color: white; padding: 12px 25px; border: none; border-radius: 4px; cursor: pointer; font-size: 1em; }
+    .contact-form button:hover { background: #333; }
+    .publication-grid { display: grid; gap: 20px; }
+    .publication { border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+    .publication h3 { margin-top: 0; }
+    .publication-meta { color: #666; font-size: 0.9em; margin-bottom: 10px; }
+    @media (max-width: 600px) { h1 { font-size: 1.8em; } nav { flex-direction: column; gap: 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/awards/">Awards</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  
+  <footer>
+    <p>&copy; {{ now.Format "2006" }} Matthew Bovee. All rights reserved.</p>
+    <p>Investigative journalism held to the highest standards of accuracy and accountability.</p>
+  </footer>
+</body>
+</html>
